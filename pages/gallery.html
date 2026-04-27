@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Print & Play</title>
+  <meta name="description" content="Browse Print & Play's past works, explore our material guide, and download free design templates." />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="../index.html" class="nav-logo">
+    <div class="nav-logo-mark">P&P</div>
+    <div class="nav-logo-text">Print <span style="color:var(--accent)">&</span> Play</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="order.html">Order</a></li>
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="order.html" class="nav-cta">Order Now</a>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="order.html">Order</a>
+  <a href="gallery.html" class="active">Gallery</a>
+  <a href="contact.html">Contact</a>
+  <a href="order.html" class="nav-cta">Order Now</a>
+</div>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="section-label">Our work</div>
+    <h1 class="section-title" style="font-size: clamp(28px,4vw,44px);">Gallery &amp; resources</h1>
+    <p class="section-sub">Browse our past print works, explore fabric options in our material guide, and download free design templates.</p>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+    <button class="filter-btn" onclick="filterGallery('jersey', this)">Jerseys</button>
+    <button class="filter-btn" onclick="filterGallery('tshirt', this)">T-Shirts</button>
+    <button class="filter-btn" onclick="filterGallery('hoodie', this)">Hoodies</button>
+    <button class="filter-btn" onclick="filterGallery('polo', this)">Polo Shirts</button>
+    <button class="filter-btn" onclick="filterGallery('shorts', this)">Shorts</button>
+  </div>
+
+  <!-- GALLERY GRID -->
+  <div class="gallery-grid" id="galleryGrid">
+
+    <!-- ── T-SHIRTS (12) ── -->
+    <div class="gallery-item" data-type="tshirt">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">T-Shirt</div>
+        <img src="tshirt1.jpg" alt="Corporate event t-shirts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="tshirt">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">T-Shirt</div>
+        <img src="tshirt2.jpg" alt="School intramural shirts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="tshirt">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">T-Shirt</div>
+        <img src="tshirt3.jpg" alt="Company outing shirts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="tshirt">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">T-Shirt</div>
+        <img src="tshirt4.jpg" alt="School uniform shirts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="tshirt">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">T-Shirt</div>
+        <img src="tshirt5.jpg" alt="Team building shirts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="tshirt">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">T-Shirt</div>
+        <img src="tshirt6.jpg" alt="Event staff shirts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="tshirt">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">T-Shirt</div>
+        <img src="tshirt7.jpg" alt="Sports day shirts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="tshirt">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">T-Shirt</div>
+        <img src="tshirt8.jpg" alt="Charity run shirts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="tshirt">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">T-Shirt</div>
+        <img src="tshirt9.jpg" alt="Retail staff shirts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="tshirt">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">T-Shirt</div>
+        <img src="tshirt10.jpg" alt="Alumni homecoming shirts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="tshirt">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">T-Shirt</div>
+        <img src="tshirt11.jpg" alt="Club anniversary shirts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="tshirt">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">T-Shirt</div>
+        <img src="tshirt12.jpg" alt="Volunteer program shirts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <!-- ── HOODIES (2) ── -->
+    <div class="gallery-item" data-type="hoodie">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Hoodie</div>
+        <img src="hoodie1.jpg" alt="University org hoodies" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="hoodie">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Hoodie</div>
+        <img src="hoodie2.jpg" alt="Graduation hoodies" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <!-- ── POLO SHIRTS (8) ── -->
+    <div class="gallery-item" data-type="polo">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Polo Shirt</div>
+        <img src="polo1.jpg" alt="Company polo shirts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="polo">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Polo Shirt</div>
+        <img src="polo2.jpg" alt="Office polo uniforms" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="polo">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Polo Shirt</div>
+        <img src="polo3.jpg" alt="Corporate polo set" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="polo">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Polo Shirt</div>
+        <img src="polo4.jpg" alt="Restaurant staff polo" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="polo">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Polo Shirt</div>
+        <img src="polo5.jpg" alt="School admin polo" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="polo">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Polo Shirt</div>
+        <img src="polo6.jpg" alt="Security team polo" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="polo">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Polo Shirt</div>
+        <img src="polo7.jpg" alt="Clinic staff polo" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="polo">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Polo Shirt</div>
+        <img src="polo8.jpg" alt="Gym staff polo" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <!-- ── SHORTS (7) ── -->
+    <div class="gallery-item" data-type="shorts">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Shorts</div>
+        <img src="shorts1.jpg" alt="Basketball shorts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="shorts">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Shorts</div>
+        <img src="shorts2.jpg" alt="Football shorts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="shorts">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Shorts</div>
+        <img src="shorts3.jpg" alt="Running shorts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="shorts">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Shorts</div>
+        <img src="shorts4.jpg" alt="Volleyball shorts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="shorts">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Shorts</div>
+        <img src="shorts5.jpg" alt="Gym shorts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="shorts">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Shorts</div>
+        <img src="shorts6.jpg" alt="Soccer shorts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="shorts">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Shorts</div>
+        <img src="shorts7.jpg" alt="Sports shorts" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <!-- ── JERSEYS (12) ── -->
+    <div class="gallery-item" data-type="jersey">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Jersey</div>
+        <img src="jersey1.jpg" alt="Basketball team jerseys" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="jersey">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Jersey</div>
+        <img src="jersey2.jpg" alt="Volleyball team jerseys" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="jersey">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Jersey</div>
+        <img src="jersey3.jpg" alt="Football club jerseys" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="jersey">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Jersey</div>
+        <img src="jersey4.jpg" alt="Soccer team jerseys" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="jersey">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Jersey</div>
+        <img src="jersey5.jpg" alt="Track and field jerseys" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="jersey">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Jersey</div>
+        <img src="jersey6.jpg" alt="Basketball league jerseys" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="jersey">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Jersey</div>
+        <img src="jersey7.jpg" alt="Swimming team jerseys" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="jersey">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Jersey</div>
+        <img src="jersey8.jpg" alt="Badminton jerseys" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="jersey">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Jersey</div>
+        <img src="jersey9.jpg" alt="Athletics team jerseys" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="jersey">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Jersey</div>
+        <img src="jersey10.jpg" alt="Cycling team jerseys" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="jersey">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Jersey</div>
+        <img src="jersey11.jpg" alt="Tennis club jerseys" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="jersey">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Jersey</div>
+        <img src="jersey12.jpg" alt="Martial arts jerseys" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="jersey">
+      <div class="gallery-thumb">
+        <div class="gallery-tag">Jersey</div>
+        <img src="jersey13.jpg" alt="Martial arts jerseys" style="width:100%;height:200px;object-fit:cover;" />
+      </div>
+    </div>
+  </div>
+  <!-- end gallery-grid -->
+
+  <!-- MATERIAL GUIDE -->
+  <section class="section material-section">
+    <div class="section-label">Material guide</div>
+    <h2 class="section-title">Choosing the right fabric</h2>
+    <p class="section-sub">Not all fabrics are equal. Here's what we recommend for each type of apparel.</p>
+    <div class="material-grid">
+      <div class="material-card">
+        <div class="material-icon">🌬️</div>
+        <div class="material-name">Premium Polydex Bluish (200gsm)</div>
+        <div class="material-best">Best for: Jerseys &amp; Activewear</div>
+        <p class="material-desc">Lightweight, moisture-wicking, and ideal for sublimation printing. Vibrant colors that last long. Perfect for sports uniforms and jerseys.</p>
+        <div class="material-tags">
+          <span class="mat-tag">Smooth texture</span>
+          <span class="mat-tag">Quick-dry</span>
+          <span class="mat-tag">Durable</span>
+          <span class="mat-tag">Sublimation</span>
+        </div>
+      </div>
+      <div class="material-card">
+        <div class="material-icon">🌿</div>
+        <div class="material-name">Aircool (200gsm)</div>
+        <div class="material-best">Best for: Premium sportswear &amp; Training shirts</div>
+        <p class="material-desc">Soft, breathable, and comfortable for everyday wear. Works great with screen printing. Slightly heavier but very durable for regular use.</p>
+        <div class="material-tags">
+          <span class="mat-tag">Breathable</span>
+          <span class="mat-tag">Lightweight</span>
+          <span class="mat-tag">Moisture-wicking</span>
+          <span class="mat-tag">Comfortable fit</span>
+        </div>
+      </div>
+      <div class="material-card">
+        <div class="material-icon">🍯</div>
+        <div class="material-name">Honeycomb (200gsm)</div>
+        <div class="material-best">Best for: Polo shirts &amp; corporate uniforms</div>
+        <p class="material-desc">The best of both worlds — softness of cotton with the durability and shape-retention of polyester. Great for hoodies, jackets, and school uniforms.</p>
+        <div class="material-tags">
+          <span class="mat-tag">Textured fabric</span>
+          <span class="mat-tag">Premium look</span>
+          <span class="mat-tag">Breathable</span>
+          <span class="mat-tag">Long-lasting comfort</span>
+        </div>
+      </div>
+      <div class="material-card">
+        <div class="material-icon">✨</div>
+        <div class="material-name">Dri-Fit / Microfiber</div>
+        <div class="material-best">Best for: premium sportswear</div>
+        <p class="material-desc">Ultra-lightweight with superior moisture management. Ideal for high-performance sports teams who need maximum comfort during intense activity.</p>
+        <div class="material-tags">
+          <span class="mat-tag">Performance</span>
+          <span class="mat-tag">Ultra-light</span>
+          <span class="mat-tag">Premium</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPLATES -->
+  <section class="section">
+    <div class="section-label">Free downloads</div>
+    <h2 class="section-title">Design templates</h2>
+    <p class="section-sub">Download our free templates to ensure your artwork is sized and positioned correctly for printing.</p>
+    <div class="template-grid">
+      <div class="template-card">
+        <div class="template-preview">👕</div>
+        <div class="template-name">T-Shirt template</div>
+        <div class="template-format">PNG + PDF · Front &amp; Back</div>
+        <a href="#" class="dl-btn" onclick="fakeDownload(event, 'tshirt-template')">↓ Download</a>
+      </div>
+      <div class="template-card">
+        <div class="template-preview">🏅</div>
+        <div class="template-name">Jersey template</div>
+        <div class="template-format">PNG + PDF · With number guides</div>
+        <a href="#" class="dl-btn" onclick="fakeDownload(event, 'jersey-template')">↓ Download</a>
+      </div>
+      <div class="template-card">
+        <div class="template-preview">🧥</div>
+        <div class="template-name">Hoodie template</div>
+        <div class="template-format">PNG + PDF · Front, Back &amp; Sleeve</div>
+        <a href="#" class="dl-btn" onclick="fakeDownload(event, 'hoodie-template')">↓ Download</a>
+      </div>
+      <div class="template-card">
+        <div class="template-preview">👔</div>
+        <div class="template-name">Polo Shirts template</div>
+        <div class="template-format">PNG + PDF · Full set layout</div>
+        <a href="#" class="dl-btn" onclick="fakeDownload(event, 'uniform-template')">↓ Download</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="nav-logo-mark">P&P</div>
+          <div class="nav-logo-text">Print <span style="color:var(--accent)">&</span> Play</div>
+        </div>
+        <p>Custom sportswear solutions for schools, teams, and businesses. Quality printing, fast turnaround, easy online ordering.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="order.html">Order</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">T-Shirt template</a></li>
+          <li><a href="#">Jersey template</a></li>
+          <li><a href="#">Hoodie template</a></li>
+          <li><a href="#">Material guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:macro.aps@gmail.com">macro.aps@gmail.com</a></li>
+          <li><a href="contact.html">Contact form</a></li>
+          <li><a href="#">Facebook Page</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 <span>Print & Play</span> Custom Sportswear Solutions.</div>
+      <div>Built for Macro Printing Services</div>
+    </div>
+  </footer>
+</div>
+
+<script src="../js/nav.js"></script>
+<script>
+  function filterGallery(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('.gallery-item').forEach(function(item) {
+      item.style.display = (type === 'all' || item.dataset.type === type) ? 'block' : 'none';
+    });
+  }
+
+  function fakeDownload(e, name) {
+    e.preventDefault();
+    var btn = e.currentTarget;
+    btn.textContent = '✓ Downloaded!';
+    setTimeout(function() { btn.innerHTML = '↓ Download'; }, 2000);
+  }
+</script>
+</body>
+</html>

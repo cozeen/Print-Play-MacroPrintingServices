@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Place an Order — Print & Play</title>
+  <meta name="description" content="Customize your sportswear order — choose your apparel, upload your design, get a price estimate, and book your pickup or delivery." />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    /* ── FABRIC SELECTOR ── */
+    .fabric-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .fabric-option {
+      background: var(--bg-elevated);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .fabric-option:hover { border-color: var(--border-hover); }
+    .fabric-option.selected { border-color: var(--accent); background: var(--accent-dim); }
+    .fabric-option-name {
+      font-size: 13px; font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+    .fabric-option.selected .fabric-option-name { color: var(--accent); }
+    .fabric-option-desc { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+    /* ── SIZE BREAKDOWN TABLE ── */
+    .size-breakdown-wrap { margin-top: 12px; }
+    .size-breakdown-label {
+      font-size: 13px; font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    .size-breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .size-breakdown-table th {
+      background: var(--bg-elevated);
+      padding: 8px 12px;
+      font-size: 12px; font-weight: 600;
+      color: var(--text-muted);
+      text-align: left;
+      letter-spacing: 0.5px;
+    }
+    .size-breakdown-table td {
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+    }
+    .size-breakdown-table td:first-child {
+      font-size: 13px; font-weight: 600;
+      color: var(--text-primary);
+      width: 60px;
+    }
+    .size-qty-input {
+      width: 80px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 13px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      outline: none;
+    }
+    .size-qty-input:focus { border-color: var(--accent); }
+    .breakdown-total-row td {
+      background: var(--bg-elevated);
+      font-size: 13px; font-weight: 600;
+      color: var(--text-primary);
+    }
+    .breakdown-total-row td:last-child { color: var(--accent); }
+    .breakdown-warning {
+      font-size: 12px; color: #ff6b6b;
+      margin-top: 6px; display: none;
+    }
+    .breakdown-warning.show { display: block; }
+
+    /* ── T&C ── */
+    .tc-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .tc-title {
+      font-family: var(--font-display);
+      font-size: 14px; font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+    .tc-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tc-list li {
+      font-size: 13px; color: var(--text-secondary);
+      line-height: 1.5;
+      padding-left: 16px;
+      position: relative;
+    }
+    .tc-list li::before {
+      content: '•';
+      position: absolute; left: 0;
+      color: var(--accent);
+    }
+    .tc-checkbox-row {
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .tc-checkbox {
+      width: 16px; height: 16px;
+      accent-color: var(--accent);
+      margin-top: 2px; flex-shrink: 0;
+      cursor: pointer;
+    }
+    .tc-checkbox-label {
+      font-size: 13px; color: var(--text-secondary);
+      line-height: 1.5; cursor: pointer;
+    }
+
+    /* ── AO PRICE ── */
+    .ao-price {
+      font-size: 11px;
+      color: var(--accent);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* ── FORM HINT ── */
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="../index.html" class="nav-logo">
+    <div class="nav-logo-mark">P&P</div>
+    <div class="nav-logo-text">Print <span style="color:var(--accent)">&</span> Play</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="order.html" class="active">Order</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="order.html" class="nav-cta">Order Now</a>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="order.html" class="active">Order</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="section-label">Start your order</div>
+    <h1 class="section-title" style="font-size: clamp(28px,4vw,44px);">Place a custom order</h1>
+    <p class="section-sub">Fill in the details below, upload your design, and book your preferred pickup or delivery date.</p>
+  </div>
+
+  <div class="order-layout">
+    <div class="order-main">
+
+      <!-- STEP 1: APPAREL + FABRIC + SIZE BREAKDOWN -->
+      <div class="order-step" id="step1">
+        <div class="step-header" onclick="toggleStep(1)">
+          <div class="step-num-badge active" id="badge1">1</div>
+          <div class="step-title-text">Choose your apparel</div>
+          <div class="step-summary" id="summary1">T-Shirt — ₱400</div>
+        </div>
+        <div class="step-body" id="body1">
+
+          <!-- Apparel type -->
+          <div class="apparel-grid">
+            <div class="apparel-option selected" onclick="selectApparel(this, 'T-Shirt', 400)">
+              <div class="ao-icon">👕</div>
+              <div class="ao-name">T-Shirt</div>
+              <div class="ao-price">₱400</div>
+            </div>
+            <div class="apparel-option" onclick="selectApparel(this, 'Jersey', 380)">
+              <div class="ao-icon">🏅</div>
+              <div class="ao-name">Jersey</div>
+              <div class="ao-price">₱380</div>
+            </div>
+            <div class="apparel-option" onclick="selectApparel(this, 'Hoodie', 550)">
+              <div class="ao-icon">🧥</div>
+              <div class="ao-name">Hoodie</div>
+              <div class="ao-price">₱550</div>
+            </div>
+            <div class="apparel-option" onclick="selectApparel(this, 'Polo Shirt', 480)">
+              <div class="ao-icon">👔</div>
+              <div class="ao-name">Polo Shirt</div>
+              <div class="ao-price">₱480</div>
+            </div>
+            <div class="apparel-option" onclick="selectApparel(this, 'Shorts', 400)">
+              <div class="ao-icon">🩳</div>
+              <div class="ao-name">Shorts</div>
+              <div class="ao-price">₱400</div>
+            </div>
+          </div>
+
+          <!-- Fabric type -->
+          <div class="form-group">
+            <label class="form-label">Type of fabric</label>
+            <div class="fabric-options">
+              <div class="fabric-option selected" onclick="selectFabric(this, 'Premium Polydex Bluish (200gsm)')">
+                <div class="fabric-option-name">Premium Polydex</div>
+                <div class="fabric-option-desc">Best for jerseys & activewear. Smooth, quick-dry, sublimation-ready.</div>
+              </div>
+              <div class="fabric-option" onclick="selectFabric(this, 'Aircool (200gsm)')">
+                <div class="fabric-option-name">Aircool</div>
+                <div class="fabric-option-desc">Best for training shirts. Breathable, lightweight, moisture-wicking.</div>
+              </div>
+              <div class="fabric-option" onclick="selectFabric(this, 'Honeycomb (200gsm)')">
+                <div class="fabric-option-name">Honeycomb</div>
+                <div class="fabric-option-desc">Best for polo & corporate uniforms. Textured, premium look.</div>
+              </div>
+              <div class="fabric-option" onclick="selectFabric(this, 'Dri-Fit / Microfiber')">
+                <div class="fabric-option-name">Dri-Fit / Microfiber</div>
+                <div class="fabric-option-desc">Best for premium sportswear. Ultra-light, superior moisture control.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Size breakdown by quantity -->
+          <div class="form-group">
+            <label class="form-label">Size &amp; quantity breakdown</label>
+            <p class="form-hint" style="margin-bottom:10px;">Enter the number of pieces per size. The total will be calculated automatically.</p>
+            <div class="size-breakdown-wrap">
+              <table class="size-breakdown-table">
+                <thead>
+                  <tr>
+                    <th>Size</th>
+                    <th>Qty</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>XS</td>
+                    <td><input type="number" class="size-qty-input" data-size="XS" value="0" min="0" oninput="updateBreakdown()" /></td>
+                  </tr>
+                  <tr>
+                    <td>S</td>
+                    <td><input type="number" class="size-qty-input" data-size="S" value="0" min="0" oninput="updateBreakdown()" /></td>
+                  </tr>
+                  <tr>
+                    <td>M</td>
+                    <td><input type="number" class="size-qty-input" data-size="M" value="0" min="0" oninput="updateBreakdown()" /></td>
+                  </tr>
+                  <tr>
+                    <td>L</td>
+                    <td><input type="number" class="size-qty-input" data-size="L" value="0" min="0" oninput="updateBreakdown()" /></td>
+                  </tr>
+                  <tr>
+                    <td>XL</td>
+                    <td><input type="number" class="size-qty-input" data-size="XL" value="0" min="0" oninput="updateBreakdown()" /></td>
+                  </tr>
+                  <tr>
+                    <td>2XL</td>
+                    <td><input type="number" class="size-qty-input" data-size="2XL" value="0" min="0" oninput="updateBreakdown()" /></td>
+                  </tr>
+                  <tr>
+                    <td>3XL</td>
+                    <td><input type="number" class="size-qty-input" data-size="3XL" value="0" min="0" oninput="updateBreakdown()" /></td>
+                  </tr>
+                  <tr class="breakdown-total-row">
+                    <td>Total</td>
+                    <td id="breakdownTotal">0 pcs</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="breakdown-warning" id="breakdownWarning">⚠ Minimum order is 1 piece. Please add at least one size.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- STEP 2: DESIGN UPLOAD -->
+      <div class="order-step" id="step2">
+        <div class="step-header" onclick="toggleStep(2)">
+          <div class="step-num-badge" id="badge2">2</div>
+          <div class="step-title-text">Upload your design</div>
+          <div class="step-summary" id="summary2">—</div>
+        </div>
+        <div class="step-body" id="body2">
+          <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon">📁</div>
+            <div class="upload-text">Click to upload your design file</div>
+            <div class="upload-hint">PNG, JPG, PDF, AI accepted — 300 DPI recommended</div>
+            <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.pdf,.ai" onchange="handleUpload(this)" />
+          </div>
+          <div class="upload-preview" id="uploadPreview">
+            <span>📎</span>
+            <span class="upload-preview-name" id="uploadFileName">file.png</span>
+            <button class="upload-remove" onclick="removeUpload()" title="Remove">✕</button>
+          </div>
+          <div class="form-group" style="margin-top:16px;">
+            <label class="form-label">Additional design notes <span style="color:var(--text-muted)">(optional)</span></label>
+            <textarea class="form-textarea" placeholder="e.g. Print on front and back, exact Pantone colors, name and number on the back..." rows="3"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: CONTACT INFO -->
+      <div class="order-step" id="step3">
+        <div class="step-header" onclick="toggleStep(3)">
+          <div class="step-num-badge" id="badge3">3</div>
+          <div class="step-title-text">Your information</div>
+          <div class="step-summary" id="summary3">—</div>
+        </div>
+        <div class="step-body" id="body3">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Full name *</label>
+              <input class="form-input" type="text" placeholder="Juan dela Cruz" id="custName" oninput="updateSummary()" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Phone number *</label>
+              <input class="form-input" type="tel" placeholder="+63 912 345 6789" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:16px;">
+            <label class="form-label">Email address *</label>
+            <input class="form-input" type="email" placeholder="juan@email.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Organization / Team name <span style="color:var(--text-muted)">(optional)</span></label>
+            <input class="form-input" type="text" placeholder="e.g. UST Basketball Team" />
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: BOOKING CALENDAR -->
+      <div class="order-step" id="step4">
+        <div class="step-header" onclick="toggleStep(4)">
+          <div class="step-num-badge" id="badge4">4</div>
+          <div class="step-title-text">Schedule pickup or delivery</div>
+          <div class="step-summary" id="summary4">—</div>
+        </div>
+        <div class="step-body" id="body4">
+          <div class="calendar-type">
+            <div class="type-btn selected" id="typePickup" onclick="selectType('pickup')">🏪 Pickup</div>
+            <div class="type-btn" id="typeDelivery" onclick="selectType('delivery')">🚚 Delivery</div>
+          </div>
+          <div id="deliveryAddress" style="display:none;">
+            <div class="form-group">
+              <label class="form-label">Delivery address *</label>
+              <input class="form-input" type="text" placeholder="Full address including barangay and city" />
+            </div>
+          </div>
+          <label class="form-label">Select date</label>
+          <div class="calendar-grid">
+            <div class="cal-header">
+              <button class="cal-nav" onclick="prevMonth()">&#8249;</button>
+              <div class="cal-month" id="calMonth"></div>
+              <button class="cal-nav" onclick="nextMonth()">&#8250;</button>
+            </div>
+            <div class="cal-days-header">
+              <div class="cal-day-label">Sun</div>
+              <div class="cal-day-label">Mon</div>
+              <div class="cal-day-label">Tue</div>
+              <div class="cal-day-label">Wed</div>
+              <div class="cal-day-label">Thu</div>
+              <div class="cal-day-label">Fri</div>
+              <div class="cal-day-label">Sat</div>
+            </div>
+            <div class="cal-days" id="calDays"></div>
+          </div>
+          <div id="timeSlotSection" style="display:none; margin-top:16px;">
+            <label class="form-label">Select time slot</label>
+            <div class="time-slots">
+              <div class="time-slot" onclick="selectTime(this)">9:00 AM</div>
+              <div class="time-slot" onclick="selectTime(this)">10:00 AM</div>
+              <div class="time-slot full">11:00 AM</div>
+              <div class="time-slot" onclick="selectTime(this)">1:00 PM</div>
+              <div class="time-slot" onclick="selectTime(this)">2:00 PM</div>
+              <div class="time-slot full">3:00 PM</div>
+              <div class="time-slot" onclick="selectTime(this)">4:00 PM</div>
+              <div class="time-slot" onclick="selectTime(this)">5:00 PM</div>
+            </div>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:8px;">Slots marked as full are unavailable. Production takes 5–7 business days.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5: TERMS & CONDITIONS -->
+      <div class="order-step" id="step5">
+        <div class="step-header" onclick="toggleStep(5)">
+          <div class="step-num-badge" id="badge5">5</div>
+          <div class="step-title-text">Terms &amp; Conditions</div>
+          <div class="step-summary" id="summary5">—</div>
+        </div>
+        <div class="step-body" id="body5">
+          <div class="tc-box">
+            <div class="tc-title">📋 Payment &amp; Order Policy</div>
+            <ul class="tc-list">
+              <li><strong>Cash payment only.</strong> We currently do not accept online bank transfers, GCash, Maya, or any digital payment method. All payments must be made in person upon pickup or delivery.</li>
+              <li><strong>50% downpayment required</strong> upon order confirmation before production begins. The remaining 50% is due upon pickup or delivery.</li>
+              <li><strong>No refunds</strong> once production has started. Please review your order details carefully before confirming.</li>
+              <li><strong>Design approval:</strong> We will send a digital proof of your design for approval before printing. Production starts only after your approval.</li>
+              <li><strong>Production time</strong> is 5–7 business days from confirmation. Rush orders are subject to availability and additional fees.</li>
+              <li><strong>Order changes</strong> must be requested before design approval. Changes after approval may incur additional charges.</li>
+              <li>Prices shown are estimates. Final pricing will be confirmed via SMS or email after order review.</li>
+            </ul>
+            <div class="tc-checkbox-row">
+              <input type="checkbox" class="tc-checkbox" id="tcAgree" onchange="updateTcSummary()" />
+              <label class="tc-checkbox-label" for="tcAgree">
+                I have read and agree to the terms and conditions above. I understand that payment is <strong>cash only</strong> and that a <strong>50% downpayment</strong> is required before production begins.
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="order-sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-title">Order summary</div>
+
+        <div class="order-summary-item">
+          <span class="os-label">Item</span>
+          <span class="os-val" id="sumItem">T-Shirt</span>
+        </div>
+        <div class="order-summary-item">
+          <span class="os-label">Fabric</span>
+          <span class="os-val" id="sumFabric">Premium Polydex</span>
+        </div>
+        <div class="order-summary-item">
+          <span class="os-label">Sizes</span>
+          <span class="os-val" id="sumSizes">—</span>
+        </div>
+        <div class="order-summary-item">
+          <span class="os-label">Total qty</span>
+          <span class="os-val" id="sumQty">0 pcs</span>
+        </div>
+        <div class="order-summary-item">
+          <span class="os-label">Design</span>
+          <span class="os-val" id="sumDesign">Not uploaded</span>
+        </div>
+        <div class="order-summary-item">
+          <span class="os-label">Schedule</span>
+          <span class="os-val" id="sumSchedule">Not set</span>
+        </div>
+        <div class="order-summary-item">
+          <span class="os-label">T&amp;C</span>
+          <span class="os-val" id="sumTc" style="color:var(--text-muted);">Not agreed</span>
+        </div>
+
+        <div style="margin-top:20px;">
+          <div class="price-row">
+            <span>Price per piece</span>
+            <span class="price-val" id="basePrice">₱400</span>
+          </div>
+          <div class="price-row">
+            <span>Total quantity</span>
+            <span class="price-val" id="priceQty">× 0</span>
+          </div>
+          <div class="price-row">
+            <span>Printing fee</span>
+            <span class="price-val">Included</span>
+          </div>
+          <div class="price-row total">
+            <span>Estimated total</span>
+            <span class="price-val accent" id="totalPrice">₱0</span>
+          </div>
+          <div class="price-row" style="margin-top:8px;">
+            <span style="color:var(--accent); font-size:12px;">50% downpayment</span>
+            <span class="price-val" id="downpayment" style="color:var(--accent); font-size:13px;">₱0</span>
+          </div>
+        </div>
+
+        <p style="font-size:11px; color:var(--text-muted); margin-top:8px; line-height:1.5;">
+          💵 Cash payment only. Final price confirmed after design review.
+        </p>
+
+        <button class="submit-btn" id="submitBtn" onclick="submitOrder()">Confirm Order ›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">Order received!</div>
+    <p class="success-sub">Your order has been submitted. We'll review your design and send a confirmation to your email or phone within 24 hours. <br><br><strong style="color:var(--accent);">Reminder: Payment is cash only. Please prepare your 50% downpayment upon confirmation.</strong></p>
+    <div class="success-order-id" id="orderIdDisplay">Order #PP-00000</div>
+    <a href="../index.html" class="btn-primary" style="display:inline-flex; margin: 0 auto;">Back to Home</a>
+  </div>
+</div>
+
+<script src="../js/nav.js"></script>
+<script>
+  var state = {
+    apparel: 'T-Shirt',
+    price: 400,
+    fabric: 'Premium Polydex Bluish (200gsm)',
+    sizeBreakdown: {},
+    totalQty: 0,
+    design: null,
+    date: null,
+    time: null,
+    type: 'pickup',
+    tcAgreed: false
+  };
+
+  // ── APPAREL ──
+  function selectApparel(el, name, price) {
+    document.querySelectorAll('.apparel-option').forEach(function(e) { e.classList.remove('selected'); });
+    el.classList.add('selected');
+    state.apparel = name;
+    state.price = price;
+    document.getElementById('sumItem').textContent = name;
+    document.getElementById('summary1').textContent = name + ' — ₱' + price.toLocaleString();
+    updatePrice();
+  }
+
+  // ── FABRIC ──
+  function selectFabric(el, name) {
+    document.querySelectorAll('.fabric-option').forEach(function(e) { e.classList.remove('selected'); });
+    el.classList.add('selected');
+    state.fabric = name;
+    // Show short name in sidebar
+    var short = el.querySelector('.fabric-option-name').textContent;
+    document.getElementById('sumFabric').textContent = short;
+  }
+
+  // ── SIZE BREAKDOWN ──
+  function updateBreakdown() {
+    var inputs = document.querySelectorAll('.size-qty-input');
+    var total = 0;
+    var breakdown = {};
+    var parts = [];
+
+    inputs.forEach(function(input) {
+      var size = input.dataset.size;
+      var qty = parseInt(input.value) || 0;
+      if (qty < 0) { qty = 0; input.value = 0; }
+      breakdown[size] = qty;
+      total += qty;
+      if (qty > 0) parts.push(size + ':' + qty);
+    });
+
+    state.sizeBreakdown = breakdown;
+    state.totalQty = total;
+
+    document.getElementById('breakdownTotal').textContent = total + ' pcs';
+    document.getElementById('sumQty').textContent = total + ' pcs';
+    document.getElementById('sumSizes').textContent = parts.length > 0 ? parts.join(', ') : '—';
+
+    var warning = document.getElementById('breakdownWarning');
+    if (total === 0) {
+      warning.classList.add('show');
+    } else {
+      warning.classList.remove('show');
+    }
+
+    updatePrice();
+  }
+
+  // ── PRICE ──
+  function updatePrice() {
+    var qty = state.totalQty;
+    var total = state.price * qty;
+    var down = Math.ceil(total * 0.5);
+
+    document.getElementById('basePrice').textContent = '₱' + state.price.toLocaleString();
+    document.getElementById('priceQty').textContent = '× ' + qty;
+    document.getElementById('totalPrice').textContent = '₱' + total.toLocaleString();
+    document.getElementById('downpayment').textContent = '₱' + down.toLocaleString();
+  }
+
+  // ── UPLOAD ──
+  function handleUpload(input) {
+    if (input.files[0]) {
+      state.design = input.files[0].name;
+      document.getElementById('uploadFileName').textContent = state.design;
+      document.getElementById('uploadPreview').classList.add('show');
+      document.getElementById('sumDesign').textContent = state.design;
+      document.getElementById('summary2').textContent = state.design;
+      document.getElementById('badge2').classList.add('done');
+    }
+  }
+
+  function removeUpload() {
+    state.design = null;
+    document.getElementById('fileInput').value = '';
+    document.getElementById('uploadPreview').classList.remove('show');
+    document.getElementById('sumDesign').textContent = 'Not uploaded';
+    document.getElementById('summary2').textContent = '—';
+  }
+
+  // ── PICKUP / DELIVERY ──
+  function selectType(type) {
+    state.type = type;
+    document.getElementById('typePickup').classList.toggle('selected', type === 'pickup');
+    document.getElementById('typeDelivery').classList.toggle('selected', type === 'delivery');
+    document.getElementById('deliveryAddress').style.display = type === 'delivery' ? 'block' : 'none';
+    updateScheduleSummary();
+  }
+
+  // ── CONTACT NAME ──
+  function updateSummary() {
+    var name = document.getElementById('custName').value;
+    document.getElementById('summary3').textContent = name || '—';
+  }
+
+  // ── T&C ──
+  function updateTcSummary() {
+    var agreed = document.getElementById('tcAgree').checked;
+    state.tcAgreed = agreed;
+    var tcVal = document.getElementById('sumTc');
+    if (agreed) {
+      tcVal.textContent = '✓ Agreed';
+      tcVal.style.color = 'var(--accent)';
+      document.getElementById('summary5').textContent = 'Agreed';
+      document.getElementById('badge5').classList.add('done');
+    } else {
+      tcVal.textContent = 'Not agreed';
+      tcVal.style.color = 'var(--text-muted)';
+      document.getElementById('summary5').textContent = '—';
+      document.getElementById('badge5').classList.remove('done');
+    }
+  }
+
+  // ── STEP ACCORDION ──
+  function toggleStep(n) {
+    var body = document.getElementById('body' + n);
+    body.style.display = body.style.display === 'none' ? 'block' : 'none';
+  }
+
+  // ── CALENDAR ──
+  var monthNames = ['January','February','March','April','May','June',
+                    'July','August','September','October','November','December'];
+  var today = new Date();
+  var calYear = today.getFullYear();
+  var calMonth = today.getMonth();
+
+  function renderCalendar() {
+    document.getElementById('calMonth').textContent = monthNames[calMonth] + ' ' + calYear;
+    var grid = document.getElementById('calDays');
+    grid.innerHTML = '';
+    var firstDay = new Date(calYear, calMonth, 1).getDay();
+    var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    for (var i = 0; i < firstDay; i++) {
+      var empty = document.createElement('div');
+      empty.className = 'cal-day empty';
+      grid.appendChild(empty);
+    }
+    for (var d = 1; d <= daysInMonth; d++) {
+      var cell = document.createElement('div');
+      cell.className = 'cal-day';
+      cell.textContent = d;
+      var thisDate = new Date(calYear, calMonth, d);
+      var todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      // Block today + 7 calendar days (production window)
+      var earliestDate = new Date(todayMidnight);
+      earliestDate.setDate(earliestDate.getDate() + 7);
+      var isTooSoon = thisDate <= earliestDate;
+      var isSunday = thisDate.getDay() === 0;
+      if (isTooSoon || isSunday) {
+        cell.classList.add('disabled');
+      } else {
+        if (thisDate.toDateString() === today.toDateString()) cell.classList.add('today');
+        (function(day, el) {
+          el.addEventListener('click', function() { selectDay(el, day); });
+        })(d, cell);
+      }
+      grid.appendChild(cell);
+    }
+  }
+
+  function selectDay(el, day) {
+    document.querySelectorAll('.cal-day').forEach(function(d) { d.classList.remove('selected'); });
+    el.classList.add('selected');
+    state.date = monthNames[calMonth] + ' ' + day + ', ' + calYear;
+    document.getElementById('timeSlotSection').style.display = 'block';
+    updateScheduleSummary();
+  }
+
+  function selectTime(el) {
+    if (el.classList.contains('full')) return;
+    document.querySelectorAll('.time-slot').forEach(function(t) { t.classList.remove('selected'); });
+    el.classList.add('selected');
+    state.time = el.textContent.trim();
+    document.getElementById('badge4').classList.add('done');
+    updateScheduleSummary();
+  }
+
+  function updateScheduleSummary() {
+    var typeLabel = state.type === 'delivery' ? 'Delivery' : 'Pickup';
+    if (state.date && state.time) {
+      document.getElementById('sumSchedule').textContent = typeLabel + ' — ' + state.date + ' at ' + state.time;
+      document.getElementById('summary4').textContent = state.date + ' at ' + state.time;
+    } else if (state.date) {
+      document.getElementById('sumSchedule').textContent = state.date + ' (pick a time)';
+      document.getElementById('summary4').textContent = state.date;
+    }
+  }
+
+  function prevMonth() {
+    calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; }
+    renderCalendar();
+  }
+
+  function nextMonth() {
+    calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; }
+    renderCalendar();
+  }
+
+  // ── SUBMIT ──
+  function submitOrder() {
+    if (state.totalQty === 0) {
+      alert('Please enter at least one piece in the size breakdown.');
+      return;
+    }
+    if (!state.tcAgreed) {
+      alert('Please read and agree to the Terms & Conditions before confirming your order.');
+      return;
+    }
+    var orderId = 'PP-' + Math.floor(10000 + Math.random() * 90000);
+    document.getElementById('orderIdDisplay').textContent = 'Order #' + orderId;
+    document.getElementById('successOverlay').classList.add('show');
+  }
+
+  // ── INIT ──
+  renderCalendar();
+  updatePrice();
+</script>
+</body>
+</html>
